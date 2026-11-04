@@ -77,8 +77,10 @@ Generate exactly 6 slides covering: Title/Introduction, Research Problem, Method
         slide_obj.placeholders[1].text = "Review full research report for complete overview analytics."
 
     # Save presentation file
-    os.makedirs("outputs", exist_ok=True)
-    path = "outputs/slides.pptx"
+    project_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    output_dir = os.path.join(project_dir, "outputs")
+    os.makedirs(output_dir, exist_ok=True)
+    path = os.path.join(output_dir, "slides.pptx")
     prs.save(path)
 
     state["slides"] = path

@@ -9,9 +9,15 @@ def report_agent(state):
         }
 
     paper = papers[0]
+    extra_notes = state.get("verified_report", "").strip()
+    summaries = state.get("summaries", [])
+    if not extra_notes and summaries:
+        extra_notes = summaries[0]
+
+    notes_section = f"\nAdditional Analyzed Notes:\n{extra_notes[:2000]}\n" if extra_notes else ""
 
     prompt = f"""
-Create a research report ONLY from this paper.
+Create a comprehensive research report ONLY from this paper.
 
 Title:
 {paper.get('title', 'Unknown')}
@@ -21,19 +27,19 @@ Authors:
 
 Summary:
 {paper.get('summary', 'No summary payload provided.')}
-
+{notes_section}
 STRICT RULE:
 Do not invent information.
 Do not use any other topic.
 Use only this paper.
 
-Include:
-1. Title
+Include clearly formatted sections:
+1. Title & Executive Overview
 2. Abstract
-3. Key Findings
-4. Methodology
-5. Conclusion
-6. Future Work
+3. Key Findings & Contributions
+4. Methodology & Architecture
+5. Critical Analysis & Limitations
+6. Future Research Directions
 """
 
     report = llm(prompt)

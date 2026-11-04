@@ -15,7 +15,11 @@ def rag_agent(state):
     query = state.get("topic", "")
 
     retrieved = search_index(index, texts, query)
+    if isinstance(retrieved, list):
+        rag_context = "\n".join(retrieved)
+    else:
+        rag_context = str(retrieved)
 
     return {
-        "rag_context": "\n".join(retrieved)
+        "rag_context": rag_context
     }

@@ -35,3 +35,8 @@ build/
 
 # Logs
 *.log
+
+# Proposal files & generators
+*proposal*
+*.pdf
+extracted_logo*

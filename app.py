@@ -267,11 +267,9 @@ topic = st.text_input("Research Topic", placeholder="e.g. retrieval-augmented ge
 # --- 1. SEARCH PAPERS ---
 if st.button("Run Research") and topic:
     with st.spinner("Searching arXiv archives..."):
-        graph = build_graph()
-        temp_result = graph.invoke({
-            "topic": topic
-        })
-        st.session_state.papers = temp_result.get("papers", [])
+        from tools.arxiv_tool import search_arxiv
+        papers = search_arxiv(topic)
+        st.session_state.papers = papers
         st.session_state.final_result = None  # Reset report state on a brand new topic search
 
 # --- 2. SHOW PAPERS ---
@@ -303,15 +301,14 @@ if st.session_state.papers:
     )
 
     if st.button("Generate Report"):
-        with st.spinner("Compiling analysis report..."):
+        with st.spinner("Compiling multi-agent analysis report & presentation..."):
             graph = build_graph()
             selected_paper_object = paper_map[selected_title]
 
-            # Pass the extracted title string inside the selected_papers list
-            # to keep your internal research_agent filter from zeroing out results
             final_result = graph.invoke({
                 "topic": topic,
-                "selected_papers": [selected_title]
+                "papers": [selected_paper_object],
+                "selected_papers": [selected_paper_object]
             })
 
             st.session_state.final_result = final_result
